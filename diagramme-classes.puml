@@ -1,0 +1,50 @@
+@startuml diagramme-classes
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+class PartieMonoJoueur {
+  - {static} NOMBRE_DE_TOURS: int = 10
+  - indiceTourCourant: int
+  + PartieMonoJoueur()
+  + enregistreLancer(nombreDeQuillesAbattues: int): boolean
+  + score(): int
+  + estTerminee(): boolean
+  + numeroTourCourant(): int
+  + numeroProchainLancer(): int
+}
+
+abstract class Tour <<package>> {
+  ~ {static} NOMBRE_DE_QUILLES: int = 10
+  - lancers: List<Integer>
+  ~ setSuivant(suivant: Tour)
+  ~ enregistreLancer(nombreDeQuillesAbattues: int): boolean
+  ~ {abstract} estTermine(): boolean
+  ~ {abstract} quillesDebout(): int
+  ~ estStrike(): boolean
+  ~ estSpare(): boolean
+  ~ nombreDeLancers(): int
+  ~ lancers(): List<Integer>
+  ~ score(): int
+  ~ sommeDesLancers(): int
+  ~ bonus(): int
+  - sommeDesProchainsLancers(n: int): int
+}
+
+class TourOrdinaire <<package>> {
+  - {static} LANCERS_MAXIMUM: int = 2
+  ~ estTermine(): boolean
+  ~ quillesDebout(): int
+}
+
+class DernierTour <<package>> {
+  - {static} LANCERS_SANS_BONUS: int = 2
+  - {static} LANCERS_AVEC_BONUS: int = 3
+  ~ estTermine(): boolean
+  ~ quillesDebout(): int
+}
+
+PartieMonoJoueur *-- "10" Tour : tours {ordered}
+Tour "0..1" <-- Tour : suivant
+Tour <|-- TourOrdinaire
+Tour <|-- DernierTour
+@enduml
